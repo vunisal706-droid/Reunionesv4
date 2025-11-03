@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4F46E5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Reuniones CEIP">
+    <title>CEIP Capitulaciones - Reuniones</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='80'>👑</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='80'>👑</text></svg>">
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+        const { useState } = React;
+
+        const Calendar = (props) => (
+            <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+        );
+
+        const FileText = (props) => (
+            <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+        );
+
+        const Download = (props) => (
+            <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+        );
+
+        const Share2 = (props) => (
+            <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+        );
+
+        const Plus = (props) => (
+            <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+        );
+
+        const X = (props) => (
+            <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        );
+
+        const Sparkles = (props) => (
+            <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
+                <path d="M5 3v4"></path>
+                <path d="M19 17v4"></path>
+                <path d="M3 5h4"></path>
+                <path d="M17 19h4"></path>
+            </svg>
+        );
+
+        const FileDown = (props) => (
+            <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="12" y1="18" x2="12" y2="12"></line>
+                <line x1="9" y1="15" x2="12" y2="18"></line>
+                <line x1="15" y1="15" x2="12" y2="18"></line>
+            </svg>
+        );
+
+        const REUNIONES_DATA = {
+          "Equipos Docentes": {
+            "SEPTIEMBRE": ["Constitución del equipo docente","Coordinación vertical, con miembros de otros equipos docentes si fuera necesario","Elaboración de la información para familias (normas del centro, objetivos, criterios de evaluación)","Evaluación inicial"],
+            "OCTUBRE": ["Detección de dificultades de aprendizaje","Propuesta de alumnado para refuerzo educativo","Análisis del clima inicial de convivencia"],
+            "NOVIEMBRE": ["Seguimiento del alumnado y de los planes de refuerzo","Tratamiento de conflictos y estrategias de resolución","Evaluación global del proceso de enseñanza-aprendizaje"],
+            "DICIEMBRE": ["Evaluación del alumnado en todas las áreas","Evaluación de programas de refuerzo aplicados","Evaluación del clima de convivencia","Análisis del grado de adecuación curricular","Evaluación del funcionamiento del equipo docente"],
+            "ENERO": ["Revisión de propuestas de alumnado con refuerzo según 1ª evaluación","Seguimiento global del grupo"],
+            "FEBRERO": ["Seguimiento global del grupo","Revisión de alumnado en refuerzo","Revisión del clima de convivencia"],
+            "MARZO": ["Evaluación de alumnado en todas las áreas","Evaluación de programas de refuerzo y medidas pertinentes","Evaluación del clima de convivencia","Previsión de repetidores para comunicar a familias"],
+            "ABRIL": ["Evaluación del grupo aula","Seguimiento de planes de refuerzo según segunda evaluación","Remisión de nuevas propuestas al equipo de orientación"],
+            "MAYO": ["Revisión del rendimiento del alumnado en refuerzo","Revisión del clima de convivencia","Propuesta de alumnado que no promociona al finalizar ciclo"],
+            "JUNIO": ["Evaluación final del alumnado y competencias clave","Análisis de adecuación curricular","Propuestas de mejora de los distintos aspectos evaluados","Coordinación vertical con otros equipos docentes"]
+          },
+          "Equipos de Ciclo": {
+            "SEPTIEMBRE": ["Revisión y actualización de criterios de evaluación y promoción","Unificación de criterios en lectoescritura y coordinación con ETCP","Organización de actividades complementarias con criterios pedagógicos","Planificación de reuniones con familias"],
+            "OCTUBRE": ["Colaborar con el equipo directivo en la actualización del Proyecto Educativo","Elaborar programaciones didácticas o propuestas pedagógicas","Organizar actividades complementarias y extraescolares"],
+            "NOVIEMBRE": ["Revisión metodológica y mejora de la acción tutorial","Planificación de actividades del Día de los Derechos de la Infancia y Día contra la Violencia Machista","Planificación del Día de la Constitución y Navidad"],
+            "DICIEMBRE": ["Evaluación de la práctica docente y ajuste metodológico","Evaluación del rendimiento del alumnado","Evaluación de las medidas de atención a la diversidad"],
+            "ENERO": ["Revisión de actividades complementarias del segundo trimestre","Planificación del Día de la Paz y la No Violencia","Valoración del clima de aula por ciclo"],
+            "FEBRERO": ["Planificación de actividades del Día de Andalucía y Carnaval","Actividades del Día de la Mujer Trabajadora","Seguimiento del alumnado con dificultades"],
+            "MARZO": ["Evaluación del rendimiento en el segundo trimestre","Revisión de medidas de atención a la diversidad","Planificación del Día del Libro"],
+            "ABRIL": ["Análisis de resultados de la segunda evaluación","Propuestas de mejora del rendimiento académico"],
+            "MAYO": ["Seguimiento de posibles repetidores","Planificación de actividades de fin de curso"],
+            "JUNIO": ["Evaluación final y propuestas de mejora para el siguiente curso"]
+          },
+          "ETCP": {
+            "SEPTIEMBRE": ["Información sobre calendario de reuniones","Establecer criterios para revisión de programaciones y propuestas pedagógicas","Informar sobre medidas y programas de atención a la diversidad (Protocolo NEAE)"],
+            "OCTUBRE": ["Organizar el Plan de Formación en Centros (CEP)","Elaboración del Plan de Mejora","Propuesta de actividades para Halloween y Día contra la Violencia Machista","Informar sobre criterios de evaluación y promoción"],
+            "NOVIEMBRE": ["Seguimiento del Plan de Refuerzo con el Equipo de Orientación","Coordinación con el Plan de Formación en Centros","Planificación de actividades del Día de la Constitución","Elaboración del calendario de sesiones de evaluación"],
+            "DICIEMBRE": ["Supervisión de la aplicación del Plan de Convivencia","Revisión de medidas de atención a la diversidad y refuerzo educativo","Evaluación del trimestre"],
+            "ENERO": ["Planificación del Día de la Paz y la No Violencia","Planificación de actividades de febrero (Carnaval, Día de Andalucía)","Análisis de resultados de la primera evaluación","Seguimiento del Plan de Mejora"],
+            "FEBRERO": ["Planificación del Día de la Mujer Trabajadora","Coordinación de actividades del Día de Andalucía","Seguimiento del alumnado con dificultades de aprendizaje"],
+            "MARZO": ["Elaborar calendario de sesiones de evaluación","Revisión del Plan de Convivencia y propuestas de mejora","Planificación del Día del Libro con la biblioteca"],
+            "ABRIL": ["Seguimiento del plan de lectoescritura","Coordinación de actividades del Día del Libro","Análisis de la segunda evaluación y protocolo de repetidores"],
+            "MAYO": ["Propuesta de alumnado que no promociona","Planificación de calendario final de curso","Gestión del proceso de libros de texto"],
+            "JUNIO": ["Análisis de la evaluación final","Evaluación final del Plan de Mejora","Elaboración de la memoria final"]
+          },
+          "Equipo de Orientación": {
+            "SEPTIEMBRE": ["Constitución del equipo de orientación","Valoración inicial del alumnado NEAE. Revisión de informes previos, nuevas detecciones y planificación de intervenciones","Plan de acogida y adaptación: estrategias para facilitar la integración del alumnado, especialmente el de TEA"],
+            "OCTUBRE": ["Seguimiento de la adaptación del alumnado: evaluación de dificultades iniciales y ajuste de medidas de apoyo","Coordinación con los tutores y especialistas: trabajo conjunto para garantizar coherencia en la intervención educativa","Estrategias para fomentar la inclusión: metodología y recursos para mejorar la participación del alumnado NEAE en el aula","Propuestas de mejora"],
+            "NOVIEMBRE": ["Revisión de la evolución del alumnado: análisis de avances y detección de posibles ajustes en la intervención","Estrategias de apoyo emocional y convivencia: actuaciones para prevenir conflictos y promover el bienestar del alumnado","Preparación de las evaluaciones adaptadas: revisión de medidas para garantizar la accesibilidad en la primera evaluación"],
+            "DICIEMBRE": ["Balance del trimestre y ajustes en la intervención: reflexión sobre las medidas aplicadas y propuestas de mejora","Coordinación con familias: preparación de las reuniones para informar sobre los avances y necesidades","Actividades inclusivas de Navidad: organización de eventos en los que todo el alumnado pueda participar"],
+            "ENERO": ["Análisis del primer trimestre: revisión de logros y dificultades detectadas en las evaluaciones","Refuerzo educativo y adaptación de estrategias: planificación de nuevas medidas de apoyo en el aula TEA y alumnado NEAE","Atención a la diversidad en el aula: estrategias para potenciar la autonomía y el aprendizaje significativo"],
+            "FEBRERO": ["Seguimiento de casos y ajuste de medidas – Evaluación de la evolución del alumnado con NEAE y propuestas de intervención","Estrategias para la inclusión en actividades escolares – Adaptación de proyectos, salidas y celebraciones","Apoyo emocional y conducta – Intervención en casos de ansiedad, dificultades sociales o problemas de conducta"],
+            "MARZO": ["Revisión de la evolución del alumnado – Análisis de avances antes de la segunda evaluación","Pruebas de diagnóstico (alumnado con NEE)","Planificación de medidas para la recta final del curso – Ajuste de apoyos y preparación para la transición de etapa"],
+            "ABRIL": ["Seguimiento del alumnado en riesgo de repetición o con dificultades – Evaluación de medidas y alternativas de refuerzo","Transición entre etapas – Plan de actuación para alumnado que pasará a secundaria o a un nuevo ciclo","Actividades de concienciación y sensibilización – Proyectos inclusivos para fomentar la convivencia"],
+            "MAYO": ["Evaluación de la respuesta del alumnado a las medidas implantadas – Valoración del impacto de las estrategias aplicadas","Preparación del cierre de curso – Revisión de informes y orientaciones para el próximo año","Inclusión en actividades de fin de curso – Adaptación de celebraciones para garantizar la participación de todos"],
+            "JUNIO": ["Balance del curso y propuestas de mejora – Reflexión sobre los puntos fuertes y débiles del trabajo del equipo","Elaboración de informes finales – Registro de orientaciones para el próximo curso y recomendaciones a tutores y familias","Planificación del inicio del próximo curso – Estrategias para la acogida de nuevo alumnado y puesta en marcha de protocolos"]
+          },
+          "Claustro de Profesorado": {
+            "SEPTIEMBRE": ["Información general inicio curso","Constitución equipos de ciclo","Aprobación criterios programaciones","Presentación planes y programas educativos","Propuesta actividades complementarias","Proceso evaluación inicial"],
+            "OCTUBRE": ["Evaluación inicial: conclusiones","Análisis medidas atención diversidad","Propuesta Bienestar Emocional","Formación profesorado"],
+            "NOVIEMBRE": ["Aprobación Plan de Centro","Seguimiento programaciones","Información tutorías y convivencia","Revisión prevención violencia y acoso"],
+            "ENERO": ["Valoración 1ª evaluación","Ajustes metodológicos","Seguimiento programas institucionales"],
+            "MARZO": ["Valoración 2ª evaluación","Análisis progreso alumnado","Evaluación intermedia PGA"],
+            "MAYO": ["Preparación evaluación final","Criterios promoción LOMLOE","Organización curso siguiente"],
+            "JUNIO": ["Evaluación final del curso","Aprobación memoria final","Valoración planes y programas","Propuestas mejora próximo curso"]
+          },
+          "Consejo Escolar": {
+            "SEPTIEMBRE": ["Constitución Consejo Escolar","Información inicio curso","Aprobación calendario escolar","Constitución comisiones"],
+            "OCTUBRE": ["Información desarrollo inicial","Presentación borrador PGA","Aprobación Plan Convivencia"],
+            "NOVIEMBRE": ["Aprobación PGA y presupuesto","Informe organización docente","Seguimiento Bienestar Emocional"],
+            "ENERO": ["Información económica trimestre","Evaluación convivencia","Informe actividad lectiva"],
+            "MARZO": ["Modificaciones presupuestarias","Seguimiento PGA y resultados","Informe comisiones"],
+            "MAYO": ["Información escolarización","Previsión plantilla","Planificación fin curso"],
+            "JUNIO": ["Aprobación memoria final","Valoración general del curso","Propuestas mejora próximo curso"]
+          }
+        };
+
+        const EVALUACIONES = ["Evaluación Inicial", "1ª Evaluación", "2ª Evaluación", "3ª Evaluación (Final)"];
+
+        function MeetingApp() {
+          const [selectedType, setSelectedType] = useState('');
+          const [selectedMonth, setSelectedMonth] = useState('');
+          const [nivelEducativo, setNivelEducativo] = useState('');
+          const [ciclo, setCiclo] = useState('');
+          const [curso, setCurso] = useState('');
+          const [showActa, setShowActa] = useState(false);
+          const [puntosActivos, setPuntosActivos] = useState([]);
+          const [meetingData, setMeetingData] = useState({
+            fecha: '', horaInicio: '', horaFin: '', asistentes: '', ausentes: '', acuerdos: {}, otrosPuntos: [], ruegosPreguntas: ''
+          });
+
+          const [evaluacionData, setEvaluacionData] = useState({
+            numAlumnos: '',
+            apruebanTodo: '',
+            suspenden1: '',
+            suspenden2: '',
+            suspenden3mas: '',
+            valoracionGeneral: '',
+            climaConvivencia: '',
+            habitosTrabajo: '',
+            implicacionFamilias: '',
+            comentariosResultados: '',
+            medidasRefuerzo: '',
+            coordinacionDocente: '',
+            estrategiasFamilias: '',
+            necesidadesDetectadas: '',
+            promocionAlumnado: '',
+            mostrarPromocion: true,
+            seguimientoCompromisos: '',
+            areasConSuspensos: [],
+            numRepetidores: '',
+            numPendientes: '',
+            analisisComparativo: '',
+            materiasPorResultados: [],
+            evolucionRecuperacion: '',
+            absentismo: '',
+            propuestasCentro: '',
+            propuestasAlumnado: '',
+            propuestasFamilias: '',
+            propuestasAgentes: '',
+            informesRefuerzo: ''
+          });
+
+          const tiposReunion = [...Object.keys(REUNIONES_DATA), "Sesión de Evaluación - Primaria", "Sesión de Evaluación - Infantil"];
+          const mesesDisponibles = selectedType.includes("Sesión de Evaluación") ? EVALUACIONES : (selectedType ? Object.keys(REUNIONES_DATA[selectedType]) : []);
+
+          const esTerceraEvaluacion = selectedMonth === "3ª Evaluación (Final)";
+          const esInfantil = selectedType === "Sesión de Evaluación - Infantil";
+
+          // Inicializar puntos activos cuando cambia el tipo o mes
+          React.useEffect(() => {
+            if (selectedType && selectedMonth && !selectedType.includes("Sesión de Evaluación")) {
+              const puntos = REUNIONES_DATA[selectedType][selectedMonth];
+              setPuntosActivos(puntos.map((_, idx) => idx));
+            }
+          }, [selectedType, selectedMonth]);
+
+          const eliminarPunto = (index) => {
+            setPuntosActivos(prev => prev.filter(idx => idx !== index));
+          };
+
+          const restaurarTodosPuntos = () => {
+            if (selectedType && selectedMonth && !selectedType.includes("Sesión de Evaluación")) {
+              const puntos = REUNIONES_DATA[selectedType][selectedMonth];
+              setPuntosActivos(puntos.map((_, idx) => idx));
+            }
+          };
+
+          const resetForm = () => {
+            setSelectedType(''); setSelectedMonth(''); setCiclo(''); setCurso(''); setShowActa(false); setNivelEducativo(''); setPuntosActivos([]);
+            setMeetingData({ fecha: '', horaInicio: '', horaFin: '', asistentes: '', ausentes: '', acuerdos: {}, otrosPuntos: [], ruegosPreguntas: '' });
+            setEvaluacionData({
+              numAlumnos: '', apruebanTodo: '', suspenden1: '', suspenden2: '', suspenden3mas: '',
+              valoracionGeneral: '', climaConvivencia: '', habitosTrabajo: '', implicacionFamilias: '',
+              comentariosResultados: '', medidasRefuerzo: '',
+              coordinacionDocente: '', estrategiasFamilias: '', necesidadesDetectadas: '', promocionAlumnado: '',
+              mostrarPromocion: true, seguimientoCompromisos: '', areasConSuspensos: [],
+              numRepetidores: '', numPendientes: '', analisisComparativo: '', materiasPorResultados: [],
+              evolucionRecuperacion: '', absentismo: '', propuestasCentro: '', propuestasAlumnado: '',
+              propuestasFamilias: '', propuestasAgentes: '', informesRefuerzo: ''
+            });
+          };
+
+          const addOtroPunto = () => setMeetingData(prev => ({ ...prev, otrosPuntos: [...prev.otrosPuntos, { titulo: '', contenido: '' }] }));
+          const removeOtroPunto = (index) => setMeetingData(prev => ({ ...prev, otrosPuntos: prev.otrosPuntos.filter((_, i) => i !== index) }));
+          const updateOtroPunto = (index, field, value) => setMeetingData(prev => ({ ...prev, otrosPuntos: prev.otrosPuntos.map((punto, i) => i === index ? { ...punto, [field]: value } : punto) }));
+
+          const addAreaSuspensos = () => {
+            setEvaluacionData(prev => ({
+              ...prev,
+              areasConSuspensos: [...prev.areasConSuspensos, { area: '', numSuspensos: '', causas: '', medidas: '' }]
+            }));
+          };
+
+          const removeAreaSuspensos = (index) => {
+            setEvaluacionData(prev => ({
+              ...prev,
+              areasConSuspensos: prev.areasConSuspensos.filter((_, i) => i !== index)
+            }));
+          };
+
+          const updateAreaSuspensos = (index, field, value) => {
+            setEvaluacionData(prev => ({
+              ...prev,
+              areasConSuspensos: prev.areasConSuspensos.map((area, i) => 
+                i === index ? { ...area, [field]: value } : area
+              )
+            }));
+          };
+
+          const addMateriaPorResultados = () => {
+            if (esInfantil) {
+              setEvaluacionData(prev => ({
+                ...prev,
+                materiasPorResultados: [...prev.materiasPorResultados, { 
+                  materia: '', nada: '', adecuado: '', bueno: '', excelente: '' 
+                }]
+              }));
+            } else {
+              setEvaluacionData(prev => ({
+                ...prev,
+                materiasPorResultados: [...prev.materiasPorResultados, { 
+                  materia: '', sobresalientes: '', notables: '', bien: '', suficiente: '', insuficientes: '' 
+                }]
+              }));
+            }
+          };
+
+          const removeMateriaPorResultados = (index) => {
+            setEvaluacionData(prev => ({
+              ...prev,
+              materiasPorResultados: prev.materiasPorResultados.filter((_, i) => i !== index)
+            }));
+          };
+
+          const updateMateriaPorResultados = (index, field, value) => {
+            setEvaluacionData(prev => ({
+              ...prev,
+              materiasPorResultados: prev.materiasPorResultados.map((materia, i) => 
+                i === index ? { ...materia, [field]: value } : materia
+              )
+            }));
+          };
+
+          const calcularPorcentaje = (cantidad) => {
+            const num = parseInt(evaluacionData.numAlumnos);
+            const cant = parseInt(cantidad);
+            if (!num || !cant || num === 0) return '0';
+            return ((cant / num) * 100).toFixed(1);
+          };
+
+          const calcularPorcentajeArea = (numSuspensos) => {
+            const num = parseInt(evaluacionData.numAlumnos);
+            const susp = parseInt(numSuspensos);
+            if (!num || !susp || num === 0) return '0';
+            return ((susp / num) * 100).toFixed(1);
+          };
+
+          const calcularPorcentajeMateria = (cantidad) => {
+            const num = parseInt(evaluacionData.numAlumnos);
+            const cant = parseInt(cantidad);
+            if (!num || !cant || num === 0) return '0';
+            return ((cant / num) * 100).toFixed(1);
+          };
+
+          const generarGraficasTexto = () => {
+            let graficas = '\n========================================\n\nANEXO: GRÁFICAS Y DATOS ESTADÍSTICOS\n\n';
+            
+            // Gráfica 1: Distribución general de resultados
+            graficas += '1. DISTRIBUCIÓN GENERAL DE RESULTADOS:\n\n';
+            const total = parseInt(evaluacionData.numAlumnos) || 0;
+            const aprueba = parseInt(evaluacionData.apruebanTodo) || 0;
+            const susp1 = parseInt(evaluacionData.suspenden1) || 0;
+            const susp2 = parseInt(evaluacionData.suspenden2) || 0;
+            const susp3mas = parseInt(evaluacionData.suspenden3mas) || 0;
+            
+            if (total > 0) {
+              const porcAprueba = ((aprueba / total) * 100).toFixed(1);
+              const porcSusp1 = ((susp1 / total) * 100).toFixed(1);
+              const porcSusp2 = ((susp2 / total) * 100).toFixed(1);
+              const porcSusp3 = ((susp3mas / total) * 100).toFixed(1);
+              
+              const barraAprueba = '█'.repeat(Math.round(parseFloat(porcAprueba) / 2));
+              const barraSusp1 = '█'.repeat(Math.round(parseFloat(porcSusp1) / 2));
+              const barraSusp2 = '█'.repeat(Math.round(parseFloat(porcSusp2) / 2));
+              const barraSusp3 = '█'.repeat(Math.round(parseFloat(porcSusp3) / 2));
+              
+              graficas += `   Aprueban todo:        ${barraAprueba} ${porcAprueba}% (${aprueba} alumnos)\n`;
+              graficas += `   Suspenden 1 área:     ${barraSusp1} ${porcSusp1}% (${susp1} alumnos)\n`;
+              graficas += `   Suspenden 2 áreas:    ${barraSusp2} ${porcSusp2}% (${susp2} alumnos)\n`;
+              graficas += `   Suspenden 3+ áreas:   ${barraSusp3} ${porcSusp3}% (${susp3mas} alumnos)\n\n`;
+            }
+            
+            // Gráfica 2: Áreas con mayor tasa de suspensos
+            if (evaluacionData.areasConSuspensos.length > 0) {
+              const areasConDatos = evaluacionData.areasConSuspensos.filter(a => a.area.trim() && a.numSuspensos.trim());
+              if (areasConDatos.length > 0) {
+                graficas += '2. ÁREAS CON MAYOR TASA DE SUSPENSOS:\n\n';
+                areasConDatos
+                  .sort((a, b) => parseInt(b.numSuspensos) - parseInt(a.numSuspensos))
+                  .slice(0, 5)
+                  .forEach(area => {
+                    const porc = calcularPorcentajeArea(area.numSuspensos);
+                    const barra = '█'.repeat(Math.round(parseFloat(porc) / 2));
+                    graficas += `   ${area.area.padEnd(20)} ${barra} ${porc}% (${area.numSuspensos})\n`;
+                  });
+                graficas += '\n';
+              }
+            }
+            
+            // Gráfica 3: Distribución por materias (si hay datos)
+            if (evaluacionData.materiasPorResultados.length > 0) {
+              const materiasConDatos = evaluacionData.materiasPorResultados.filter(m => m.materia.trim());
+              if (materiasConDatos.length > 0) {
+                graficas += '3. RENDIMIENTO POR MATERIAS/ÁREAS:\n\n';
+                materiasConDatos.forEach((materia, idx) => {
+                  graficas += `   ${idx + 1}. ${materia.materia}:\n`;
+                  
+                  if (esInfantil) {
+                    if (materia.excelente) {
+                      const porc = calcularPorcentajeMateria(materia.excelente);
+                      const barra = '█'.repeat(Math.round(parseFloat(porc) / 2));
+                      graficas += `      Excelente:  ${barra} ${porc}%\n`;
+                    }
+                    if (materia.bueno) {
+                      const porc = calcularPorcentajeMateria(materia.bueno);
+                      const barra = '█'.repeat(Math.round(parseFloat(porc) / 2));
+                      graficas += `      Bueno:      ${barra} ${porc}%\n`;
+                    }
+                    if (materia.adecuado) {
+                      const porc = calcularPorcentajeMateria(materia.adecuado);
+                      const barra = '█'.repeat(Math.round(parseFloat(porc) / 2));
+                      graficas += `      Adecuado:   ${barra} ${porc}%\n`;
+                    }
+                    if (materia.nada) {
+                      const porc = calcularPorcentajeMateria(materia.nada);
+                      const barra = '█'.repeat(Math.round(parseFloat(porc) / 2));
+                      graficas += `      Nada:       ${barra} ${porc}%\n`;
+                    }
+                  } else {
+                    if (materia.sobresalientes) {
+                      const porc = calcularPorcentajeMateria(materia.sobresalientes);
+                      const barra = '█'.repeat(Math.round(parseFloat(porc) / 2));
+                      graficas += `      Sobresalientes: ${barra} ${porc}%\n`;
+                    }
+                    if (materia.notables) {
+                      const porc = calcularPorcentajeMateria(materia.notables);
+                      const barra = '█'.repeat(Math.round(parseFloat(porc) / 2));
+                      graficas += `      Notables:       ${barra} ${porc}%\n`;
+                    }
+                    if (materia.bien) {
+                      const porc = calcularPorcentajeMateria(materia.bien);
+                      const barra = '█'.repeat(Math.round(parseFloat(porc) / 2));
+                      graficas += `      Bien:           ${barra} ${porc}%\n`;
+                    }
+                    if (materia.suficiente) {
+                      const porc = calcularPorcentajeMateria(materia.suficiente);
+                      const barra = '█'.repeat(Math.round(parseFloat(porc) / 2));
+                      graficas += `      Suficiente:     ${barra} ${porc}%\n`;
+                    }
+                    if (materia.insuficientes) {
+                      const porc = calcularPorcentajeMateria(materia.insuficientes);
+                      const barra = '█'.repeat(Math.round(parseFloat(porc) / 2));
+                      graficas += `      Insuficientes:  ${barra} ${porc}%\n`;
+                    }
+                  }
+                  graficas += '\n';
+                });
+              }
+            }
+            
+            // Resumen estadístico
+            graficas += '4. RESUMEN ESTADÍSTICO:\n\n';
+            graficas += `   Total de alumnos:                      ${total}\n`;
+            if (evaluacionData.numRepetidores) graficas += `   Repetidores:                           ${evaluacionData.numRepetidores}\n`;
+            if (evaluacionData.numPendientes) graficas += `   Con materias pendientes:               ${evaluacionData.numPendientes}\n`;
+            const tasaExito = total > 0 ? ((aprueba / total) * 100).toFixed(1) : '0';
+            graficas += `   Tasa de éxito (aprueban todo):         ${tasaExito}%\n`;
+            const tasaSuspensos = total > 0 ? (((susp1 + susp2 + susp3mas) / total) * 100).toFixed(1) : '0';
+            graficas += `   Tasa con suspensos:                    ${tasaSuspensos}%\n\n`;
+            
+            graficas += 'Nota: Cada █ representa aproximadamente 2% en las gráficas de barras.\n';
+            
+            return graficas;
+          };
+
+          const mejorarTexto = (texto) => {
+            if (!texto || texto.trim() === '') return '';
+            let mejorado = texto.trim();
+            const frases = mejorado.split(/[.;]\s+/).filter(f => f.trim());
+            let textoFinal = '';
+            
+            if (frases.length === 1) {
+              let frase = frases[0].trim();
+              frase = frase.charAt(0).toUpperCase() + frase.slice(1);
+              if (!frase.toLowerCase().startsWith('se ') && !frase.toLowerCase().startsWith('el equipo') && !frase.toLowerCase().startsWith('los asistentes') && !frase.toLowerCase().startsWith('tras ')) {
+                const conectores = ['El equipo acuerda', 'Se determina', 'Los asistentes acuerdan', 'Tras el análisis, se decide', 'Se valora positivamente', 'El grupo considera necesario', 'Se establece'];
+                const conector = conectores[Math.floor(Math.random() * conectores.length)];
+                frase = `${conector} ${frase.charAt(0).toLowerCase()}${frase.slice(1)}`;
+              }
+              if (!frase.endsWith('.')) frase += '.';
+              textoFinal = frase;
+            } else {
+              textoFinal = 'Se analiza este punto y se acuerda:\n\n';
+              frases.forEach((frase, idx) => {
+                frase = frase.trim();
+                if (frase) {
+                  frase = frase.charAt(0).toUpperCase() + frase.slice(1);
+                  if (!frase.endsWith('.')) frase += '.';
+                  textoFinal += `   ${idx + 1}. ${frase}\n`;
+                }
+              });
+              textoFinal += '\nEstos acuerdos se implementarán coordinadamente.';
+            }
+            
+            return textoFinal.replace(/\bniños\b/gi, 'alumnos').replace(/\bniño\b/gi, 'alumno').replace(/\btenemos que\b/gi, 'es necesario').replace(/\bhay que\b/gi, 'se debe').replace(/\bvamos a\b/gi, 'se procederá a').replace(/\bproblemas\b/gi, 'dificultades');
+          };
+
+          const generateActaEvaluacion = () => {
+            const asistentesArray = meetingData.asistentes.split(',').map(a => a.trim()).filter(a => a);
+            const asistentesFormateados = asistentesArray.map(a => `   - ${a}`).join('\n');
+            const ausentesArray = meetingData.ausentes.split('\n').map(a => a.trim()).filter(a => a);
+            const ausentesFormateados = ausentesArray.length > 0 ? ausentesArray.map(a => `   - ${a}`).join('\n') : '   Ninguno';
+
+            let fechaFormateada = '';
+            if (meetingData.fecha) {
+              const fechaParts = meetingData.fecha.split('-');
+              const dia = fechaParts[2];
+              const mesNumero = parseInt(fechaParts[1]);
+              const año = fechaParts[0];
+              const mesesNombres = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+              const mesNombre = mesesNombres[mesNumero - 1];
+              fechaFormateada = `En Santa Fe, a ${parseInt(dia)} de ${mesNombre} de ${año}`;
+            }
+
+            const ordenDelDia = [
+              "1. Valoración general del grupo",
+              "2. Características del alumnado",
+              "3. Análisis de los resultados académicos",
+              "4. Acuerdos y propuestas de mejora",
+              "5. Necesidades detectadas en el alumnado y propuestas específicas",
+              "6. Informes de refuerzo, PT, AL y ATAL"
+            ];
+
+            let numPunto = 7;
+            if (esTerceraEvaluacion && evaluacionData.mostrarPromocion) {
+              ordenDelDia.push(`${numPunto}. Promoción del alumnado`);
+              numPunto++;
+            }
+            ordenDelDia.push(`${numPunto}. Seguimiento y compromisos`);
+            numPunto++;
+            ordenDelDia.push(`${numPunto}. Ruegos y preguntas`);
+
+            let acta = `SESIÓN DE EVALUACIÓN - ${selectedMonth.toUpperCase()}\nCURSO: ${curso.toUpperCase()}\nCEIP CAPITULACIONES\n\nFecha: ${meetingData.fecha}\nHora de inicio: ${meetingData.horaInicio}\nHora de finalización: ${meetingData.horaFin}\nNúmero total de alumnos: ${evaluacionData.numAlumnos}\n\nASISTENCIA:\n\nAsistentes:\n${asistentesFormateados}\n\nAusencias:\n${ausentesFormateados}\n\n========================================\n\nORDEN DEL DÍA:\n\n`;
+
+            ordenDelDia.forEach(punto => {
+              acta += `${punto}\n`;
+            });
+
+            acta += `\n========================================\n\nDESARROLLO DE LA SESIÓN:\n\n1. VALORACIÓN GENERAL DEL GRUPO:\n\n`;
+
+            if (evaluacionData.climaConvivencia.trim()) {
+              acta += `   - Nivel de adaptación al curso y dinámica de aula:\n     ${evaluacionData.climaConvivencia.trim()}\n\n`;
+            }
+            if (evaluacionData.habitosTrabajo.trim()) {
+              acta += `   - Hábitos de trabajo, esfuerzo y actitud ante el aprendizaje:\n     ${evaluacionData.habitosTrabajo.trim()}\n\n`;
+            }
+            if (evaluacionData.implicacionFamilias.trim()) {
+              acta += `   - Implicación y colaboración de las familias:\n     ${evaluacionData.implicacionFamilias.trim()}\n\n`;
+            }
+
+            acta += `2. CARACTERÍSTICAS DEL ALUMNADO:\n\n`;
+            acta += `   - Número de repetidores en el aula: ${evaluacionData.numRepetidores || '0'}\n`;
+            acta += `   - Número de alumnos con materias pendientes: ${evaluacionData.numPendientes || '0'}\n\n`;
+
+            acta += `3. ANÁLISIS DE LOS RESULTADOS ACADÉMICOS:\n\n`;
+            acta += `   - Porcentaje de alumnado que aprueba todas las áreas: ${evaluacionData.apruebanTodo} alumnos (${calcularPorcentaje(evaluacionData.apruebanTodo)}%)\n`;
+            acta += `   - Porcentaje de alumnado que suspende 1 área: ${evaluacionData.suspenden1} alumnos (${calcularPorcentaje(evaluacionData.suspenden1)}%)\n`;
+            acta += `   - Porcentaje de alumnado que suspende 2 áreas: ${evaluacionData.suspenden2} alumnos (${calcularPorcentaje(evaluacionData.suspenden2)}%)\n`;
+            acta += `   - Porcentaje de alumnado que suspende 3 o más áreas: ${evaluacionData.suspenden3mas} alumnos (${calcularPorcentaje(evaluacionData.suspenden3mas)}%)\n\n`;
+
+            if (evaluacionData.areasConSuspensos.length > 0) {
+              const areasConDatos = evaluacionData.areasConSuspensos.filter(area => 
+                area.area.trim() !== '' && area.numSuspensos.trim() !== ''
+              );
+
+              if (areasConDatos.length > 0) {
+                acta += `3.1. Áreas con suspensos:\n\n`;
+                
+                areasConDatos.forEach((area, index) => {
+                  const porcentaje = calcularPorcentajeArea(area.numSuspensos);
+                  acta += `   ${index + 1}. ${area.area}: ${area.numSuspensos} suspensos (${porcentaje}%)\n`;
+                  
+                  if (area.causas.trim()) {
+                    acta += `      Posibles causas detectadas:\n`;
+                    acta += `      ${area.causas.trim()}\n`;
+                  }
+                  
+                  if (area.medidas.trim()) {
+                    acta += `      Medidas acordadas/seguimiento:\n`;
+                    acta += `      ${area.medidas.trim()}\n`;
+                  }
+                  
+                  acta += `\n`;
+                });
+              }
+            }
+
+            if (evaluacionData.analisisComparativo.trim()) {
+              acta += `3.2. Análisis comparativo con la sesión de evaluación anterior:\n${evaluacionData.analisisComparativo.trim()}\n\n`;
+            }
+
+            if (evaluacionData.materiasPorResultados.length > 0) {
+              const materiasConDatos = evaluacionData.materiasPorResultados.filter(m => m.materia.trim() !== '');
+              
+              if (materiasConDatos.length > 0) {
+                acta += `3.3. Análisis de resultados por materias:\n\n`;
+                
+                materiasConDatos.forEach((materia, index) => {
+                  acta += `   ${index + 1}. ${materia.materia}:\n`;
+                  if (esInfantil) {
+                    if (materia.excelente) acta += `      - Excelente: ${materia.excelente} (${calcularPorcentajeMateria(materia.excelente)}%)\n`;
+                    if (materia.bueno) acta += `      - Bueno: ${materia.bueno} (${calcularPorcentajeMateria(materia.bueno)}%)\n`;
+                    if (materia.adecuado) acta += `      - Adecuado: ${materia.adecuado} (${calcularPorcentajeMateria(materia.adecuado)}%)\n`;
+                    if (materia.nada) acta += `      - Nada: ${materia.nada} (${calcularPorcentajeMateria(materia.nada)}%)\n`;
+                  } else {
+                    if (materia.sobresalientes) acta += `      - Sobresalientes: ${materia.sobresalientes} (${calcularPorcentajeMateria(materia.sobresalientes)}%)\n`;
+                    if (materia.notables) acta += `      - Notables: ${materia.notables} (${calcularPorcentajeMateria(materia.notables)}%)\n`;
+                    if (materia.bien) acta += `      - Bien: ${materia.bien} (${calcularPorcentajeMateria(materia.bien)}%)\n`;
+                    if (materia.suficiente) acta += `      - Suficiente: ${materia.suficiente} (${calcularPorcentajeMateria(materia.suficiente)}%)\n`;
+                    if (materia.insuficientes) acta += `      - Insuficientes: ${materia.insuficientes} (${calcularPorcentajeMateria(materia.insuficientes)}%)\n`;
+                  }
+                  acta += `\n`;
+                });
+              }
+            }
+
+            if (!esInfantil && evaluacionData.evolucionRecuperacion.trim()) {
+              acta += `3.4. Evolución del alumnado con programas de recuperación de los aprendizajes no adquiridos:\n${evaluacionData.evolucionRecuperacion.trim()}\n\n`;
+            }
+
+            const siguienteApartado = esInfantil ? '3.4' : '3.5';
+            if (evaluacionData.absentismo.trim()) {
+              acta += `${siguienteApartado}. Absentismo:\n${evaluacionData.absentismo.trim()}\n\n`;
+            }
+
+            const apartadoComentarios = esInfantil ? '3.5' : '3.6';
+            if (evaluacionData.comentariosResultados.trim()) {
+              acta += `${apartadoComentarios}. Comentarios generales sobre los resultados:\n${evaluacionData.comentariosResultados.trim()}\n\n`;
+            }
+
+            acta += `4. ACUERDOS Y PROPUESTAS DE MEJORA:\n\n`;
+            if (evaluacionData.medidasRefuerzo.trim()) {
+              acta += `   - Medidas de refuerzo, apoyo o adaptación curricular:\n     ${evaluacionData.medidasRefuerzo.trim()}\n\n`;
+            }
+            if (evaluacionData.coordinacionDocente.trim()) {
+              acta += `   - Coordinación docente y planificación de seguimiento:\n     ${evaluacionData.coordinacionDocente.trim()}\n\n`;
+            }
+            if (evaluacionData.estrategiasFamilias.trim()) {
+              acta += `   - Estrategias de motivación y comunicación con las familias:\n     ${evaluacionData.estrategiasFamilias.trim()}\n\n`;
+            }
+            if (evaluacionData.propuestasCentro.trim()) {
+              acta += `   - Propuestas de mejora del centro y profesorado:\n     ${evaluacionData.propuestasCentro.trim()}\n\n`;
+            }
+            if (evaluacionData.propuestasAlumnado.trim()) {
+              acta += `   - Propuestas de mejora por parte del alumnado:\n     ${evaluacionData.propuestasAlumnado.trim()}\n\n`;
+            }
+            if (evaluacionData.propuestasFamilias.trim()) {
+              acta += `   - Propuestas de mejora por parte de las familias:\n     ${evaluacionData.propuestasFamilias.trim()}\n\n`;
+            }
+            if (evaluacionData.propuestasAgentes.trim()) {
+              acta += `   - Propuestas de mejora por parte de los agentes sociales:\n     ${evaluacionData.propuestasAgentes.trim()}\n\n`;
+            }
+
+            acta += `5. NECESIDADES DETECTADAS EN EL ALUMNADO Y PROPUESTAS ESPECÍFICAS:\n\n`;
+            if (evaluacionData.necesidadesDetectadas.trim()) {
+              acta += `${evaluacionData.necesidadesDetectadas.trim()}\n\n`;
+            }
+
+            acta += `6. INFORMES DE REFUERZO, PT, AL Y ATAL:\n\n`;
+            if (evaluacionData.informesRefuerzo.trim()) {
+              acta += `${evaluacionData.informesRefuerzo.trim()}\n\n`;
+            }
+
+            let numeroPuntoActual = 7;
+
+            if (esTerceraEvaluacion && evaluacionData.mostrarPromocion) {
+              acta += `${numeroPuntoActual}. PROMOCIÓN DEL ALUMNADO:\n\n`;
+              if (evaluacionData.promocionAlumnado.trim()) {
+                acta += `${evaluacionData.promocionAlumnado.trim()}\n\n`;
+              }
+              numeroPuntoActual++;
+            }
+
+            acta += `${numeroPuntoActual}. SEGUIMIENTO Y COMPROMISOS:\n\n`;
+            if (evaluacionData.seguimientoCompromisos.trim()) {
+              acta += `${evaluacionData.seguimientoCompromisos.trim()}\n\n`;
+            }
+            numeroPuntoActual++;
+
+            acta += `${numeroPuntoActual}. RUEGOS Y PREGUNTAS:\n\n`;
+            if (meetingData.ruegosPreguntas.trim()) {
+              acta += `${meetingData.ruegosPreguntas.trim()}\n\n`;
+            } else {
+              acta += `No se plantean ruegos ni preguntas.\n\n`;
+            }
+
+            acta += generarGraficasTexto();
+
+            acta += `\n========================================\n\n${fechaFormateada}\n\n\nEl/La Coordinador/a\n\n\nFdo: ____________________________\n\n\n========================================\n\nFIRMAS DE LOS ASISTENTES:\n\n`;
+
+            asistentesArray.forEach((asistente, idx) => {
+              acta += `${idx + 1}. ${asistente}\n   Fdo: ____________________________\n\n`;
+            });
+
+            return acta;
+          };
+
+          const generateActa = () => {
+            if (selectedType.includes("Sesión de Evaluación")) {
+              return generateActaEvaluacion();
+            }
+
+            if (!selectedType || !selectedMonth) return '';
+            const todosPuntos = REUNIONES_DATA[selectedType][selectedMonth];
+            const puntos = puntosActivos.map(idx => todosPuntos[idx]);
+            const totalPuntos = 1 + puntos.length + meetingData.otrosPuntos.filter(p => p.titulo).length + 1;
+            const asistentesArray = meetingData.asistentes.split(',').map(a => a.trim()).filter(a => a);
+            const asistentesFormateados = asistentesArray.map(a => `   - ${a}`).join('\n');
+            const ausentesArray = meetingData.ausentes.split('\n').map(a => a.trim()).filter(a => a);
+            const ausentesFormateados = ausentesArray.length > 0 ? ausentesArray.map(a => `   - ${a}`).join('\n') : '   Ninguno';
+
+            let fechaFormateada = '';
+            if (meetingData.fecha) {
+              const fechaParts = meetingData.fecha.split('-');
+              const dia = fechaParts[2];
+              const mesNumero = parseInt(fechaParts[1]);
+              const año = fechaParts[0];
+              const mesesNombres = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+              const mesNombre = mesesNombres[mesNumero - 1];
+              fechaFormateada = `En Santa Fe, a ${parseInt(dia)} de ${mesNombre} de ${año}`;
+            }
+
+            let tituloReunion = `REUNIÓN DE ${selectedType.toUpperCase()} DEL MES DE ${selectedMonth}`;
+            
+            if (selectedType === 'Equipos de Ciclo' && ciclo) {
+              tituloReunion = `REUNIÓN DE ${selectedType.toUpperCase()} - ${ciclo.toUpperCase()}\nMES DE ${selectedMonth}`;
+            } else if (selectedType === 'Equipos Docentes' && curso) {
+              tituloReunion = `REUNIÓN DE ${selectedType.toUpperCase()} - ${curso.toUpperCase()}\nMES DE ${selectedMonth}`;
+            }
+
+            let acta = `${tituloReunion}\nCEIP CAPITULACIONES\n\nFecha: ${meetingData.fecha}\nHora de inicio: ${meetingData.horaInicio}\nHora de finalización: ${meetingData.horaFin}\n\nAsistentes:\n${asistentesFormateados}\n\nAusentes:\n${ausentesFormateados}\n\n========================================\n\nORDEN DEL DÍA:\n\n1. Lectura y aprobación del acta anterior\n`;
+            
+            puntos.forEach((punto, idx) => { acta += `${idx + 2}. ${punto}\n`; });
+            meetingData.otrosPuntos.forEach((punto, idx) => { if (punto.titulo) acta += `${puntos.length + 2 + idx}. ${punto.titulo}\n`; });
+            acta += `${totalPuntos}. Ruegos y preguntas\n\n========================================\n\nDESARROLLO DE LA SESIÓN:\n\n1. Lectura y aprobación del acta anterior\nSe procede a la lectura del acta anterior, siendo aprobada sin objeciones.\n\n`;
+
+            puntos.forEach((punto, idx) => {
+              const indexOriginal = puntosActivos[idx];
+              const acuerdo = meetingData.acuerdos[indexOriginal] || '';
+              if (acuerdo.trim()) {
+                const textoMejorado = mejorarTexto(acuerdo);
+                acta += `${idx + 2}. ${punto}\n${textoMejorado}\n\n`;
+              }
+            });
+
+            meetingData.otrosPuntos.forEach((punto, idx) => {
+              if (punto.contenido.trim()) {
+                const textoMejorado = mejorarTexto(punto.contenido);
+                acta += `${puntos.length + 2 + idx}. ${punto.titulo}\n${textoMejorado}\n\n`;
+              }
+            });
+
+            acta += `${totalPuntos}. Ruegos y preguntas\n`;
+            if (meetingData.ruegosPreguntas.trim()) {
+              const textoMejorado = mejorarTexto(meetingData.ruegosPreguntas);
+              acta += `${textoMejorado}\n\n`;
+            } else {
+              acta += `No se plantean ruegos ni preguntas.\n\n`;
+            }
+
+            acta += `Sin más asuntos, se levanta la sesión a las ${meetingData.horaFin} horas.\n\n========================================\n\n${fechaFormateada}\n\n\nEl/La Coordinador/a\n\n\nFdo: ____________________________\n\n\n========================================\n\nFIRMAS DE LOS ASISTENTES:\n\n`;
+
+            asistentesArray.forEach((asistente, idx) => {
+              acta += `${idx + 1}. ${asistente}\n   Fdo: ____________________________\n\n`;
+            });
+
+            return acta;
+          };
+
+          const verActa = () => {
+            if (!meetingData.fecha || !meetingData.horaInicio || !meetingData.horaFin) {
+              alert('Completa fecha, hora inicio y hora fin');
+              return;
+            }
+            if (selectedType === 'Equipos de Ciclo' && !ciclo) {
+              alert('Por favor, selecciona el ciclo correspondiente');
+              return;
+            }
+            if (selectedType === 'Equipos Docentes' && !curso) {
+              alert('Por favor, indica el curso correspondiente');
+              return;
+            }
+            if (selectedType.includes('Sesión de Evaluación')) {
+              if (!curso) {
+                alert('Por favor, indica el curso correspondiente');
+                return;
+              }
+              if (!evaluacionData.numAlumnos) {
+                alert('Por favor, indica el número total de alumnos');
+                return;
+              }
+            }
+            setShowActa(true);
+          };
+
+          const descargarActa = () => {
+            const acta = generateActa();
+            const blob = new Blob([acta], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            let filename = `Acta_${selectedType.replace(/\s/g, '_')}_${selectedMonth}_${meetingData.fecha}`;
+            if (selectedType === 'Equipos de Ciclo' && ciclo) {
+              filename = `Acta_${selectedType.replace(/\s/g, '_')}_${ciclo.replace(/\s/g, '_')}_${selectedMonth}_${meetingData.fecha}`;
+            } else if (selectedType === 'Equipos Docentes' && curso) {
+              filename = `Acta_${selectedType.replace(/\s/g, '_')}_${curso.replace(/\s/g, '_')}_${selectedMonth}_${meetingData.fecha}`;
+            } else if (selectedType.includes('Sesión de Evaluación') && curso) {
+              const nivel = selectedType.includes('Infantil') ? 'Infantil' : 'Primaria';
+              filename = `Acta_Sesion_Evaluacion_${nivel}_${curso.replace(/\s/g, '_')}_${selectedMonth.replace(/\s/g, '_')}_${meetingData.fecha}`;
+            }
+            a.download = `${filename}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+          };
+
+          const descargarPlantilla = () => {
+            window.open('https://docs.google.com/document/d/1shx50R0zY1ghMJ65n-v9YDyq9OOTxDT-/export?format=docx', '_blank');
+          };
+
+          const copiarActa = () => {
+            const acta = generateActa();
+            navigator.clipboard.writeText(acta).then(() => { alert('¡Acta copiada al portapapeles!'); });
+          };
+
+          const mejorarConIA = () => {
+            const acta = generateActa();
+            const prompt = `Eres un experto en redacción de documentos educativos formales. A continuación te proporciono un acta de reunión de un centro educativo. 
+
+Tu tarea es:
+1. Mejorar la redacción del apartado "DESARROLLO DE LA SESIÓN" haciéndola más moderna, clara y profesional
+2. Mantener toda la información original sin añadir ni inventar datos
+3. Usar un lenguaje formal pero accesible, propio del ámbito educativo
+4. Mejorar la estructura y cohesión del texto
+5. Mantener el formato del acta (no cambiar el encabezado, orden del día, ni firmas)
+6. Asegurarte de que cada punto tenga una redacción fluida y bien conectada
+
+IMPORTANTE: Solo modifica el apartado "DESARROLLO DE LA SESIÓN". El resto del acta (encabezado, orden del día, firmas) déjalo exactamente igual.
+
+Aquí está el acta:
+
+${acta}
+
+Por favor, devuélveme el acta completa con las mejoras aplicadas.`;
+
+            navigator.clipboard.writeText(prompt).then(() => {
+              alert('✅ Prompt copiado al portapapeles!\n\n📋 Ahora:\n1. Se abrirá ChatGPT en una nueva pestaña\n2. Pega el texto (Ctrl+V o Cmd+V)\n3. Presiona Enter y espera la respuesta mejorada');
+              window.open('https://chat.openai.com/', '_blank');
+            }).catch(() => {
+              alert('No se pudo copiar automáticamente. Por favor, copia manualmente el acta y llévala a ChatGPT.');
+            });
+          };
+
+          const compartirActa = async () => {
+            const acta = generateActa();
+            if (navigator.share) {
+              try {
+                await navigator.share({ title: `Acta ${selectedType} - ${selectedMonth}`, text: acta });
+              } catch (err) {
+                copiarActa();
+              }
+            } else {
+              copiarActa();
+            }
+          };
+
+          if (showActa) {
+            return (
+              <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
+                <div className="max-w-4xl mx-auto">
+                  <div className="bg-white rounded-2xl shadow-xl p-8">
+                    <h2 className="text-2xl font-bold text-indigo-700 mb-6">Acta Generada</h2>
+                    
+                    <div className="mb-4 p-4 bg-gradient-to-r from-purple-50 to-pink-50 border-2 border-purple-200 rounded-lg">
+                      <div className="flex items-start">
+                        <Sparkles className="w-6 h-6 text-purple-600 mr-3 flex-shrink-0 mt-1" />
+                        <div>
+                          <h3 className="font-bold text-purple-900 mb-1">✨ ¿Quieres mejorar la redacción con IA?</h3>
+                          <p className="text-sm text-purple-800 mb-3">ChatGPT puede optimizar el texto del "Desarrollo de la Sesión" para hacerlo más profesional y claro.</p>
+                          <button onClick={mejorarConIA} className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-semibold py-2 px-4 rounded-lg flex items-center shadow-md transition-all transform hover:scale-105">
+                            <Sparkles className="w-5 h-5 mr-2" />
+                            Mejorar con IA
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex justify-end gap-2 mb-6 flex-wrap">
+                      <button onClick={descargarPlantilla} className="bg-amber-600 hover:bg-amber-700 text-white font-semibold py-2 px-4 rounded-lg flex items-center group relative" title="Descarga la plantilla Word para pegar este acta">
+                        <FileDown className="w-5 h-5 mr-2" />
+                        Plantilla Word
+                        <span className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-1 text-xs text-white bg-gray-900 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+                          Úsala para pegar este acta
+                        </span>
+                      </button>
+                      <button onClick={compartirActa} className="bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 px-4 rounded-lg flex items-center"><Share2 className="w-5 h-5 mr-2" />Compartir</button>
+                      <button onClick={copiarActa} className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg">Copiar</button>
+                      <button onClick={descargarActa} className="bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg flex items-center"><Download className="w-5 h-5 mr-2" />Descargar TXT</button>
+                      <button onClick={() => setShowActa(false)} className="bg-gray-600 hover:bg-gray-700 text-white font-semibold py-2 px-4 rounded-lg">Editar</button>
+                      <button onClick={resetForm} className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-lg">Nueva Acta</button>
+                    </div>
+                    <div className="bg-gray-50 p-6 rounded-lg overflow-auto">
+                      <pre className="whitespace-pre-wrap font-mono text-sm text-gray-800">{generateActa()}</pre>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          }
+
+          const puntos = selectedType && selectedMonth && !selectedType.includes("Sesión de Evaluación") ? REUNIONES_DATA[selectedType][selectedMonth] : [];
+          const puntosVisibles = puntos.filter((_, idx) => puntosActivos.includes(idx));
+
+          return (
+            <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
+              <div className="max-w-4xl mx-auto">
+                <div className="bg-white rounded-2xl shadow-xl p-8 mb-6">
+                  <div className="flex items-center justify-center mb-6">
+                    <Calendar className="w-12 h-12 text-indigo-600 mr-4" />
+                    <h1 className="text-3xl font-bold text-gray-800">CEIP Capitulaciones</h1>
+                  </div>
+                  <p className="text-center text-gray-600 mb-8">Gestión de Reuniones y Actas - Curso 25-26</p>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Tipo de Reunión</label>
+                      <select value={selectedType} onChange={(e) => { setSelectedType(e.target.value); setSelectedMonth(''); setCiclo(''); setCurso(''); }} className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 text-lg">
+                        <option value="">Selecciona un tipo</option>
+                        {tiposReunion.map(tipo => (<option key={tipo} value={tipo}>{tipo}</option>))}
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">
+                        {selectedType.includes("Sesión de Evaluación") ? "Evaluación" : "Mes"}
+                      </label>
+                      <select value={selectedMonth} onChange={(e) => setSelectedMonth(e.target.value)} disabled={!selectedType} className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 text-lg disabled:bg-gray-100">
+                        <option value="">{selectedType.includes("Sesión de Evaluación") ? "Selecciona evaluación" : "Selecciona un mes"}</option>
+                        {mesesDisponibles.map(mes => (<option key={mes} value={mes}>{mes}</option>))}
+                      </select>
+                    </div>
+                  </div>
+
+                  {selectedType === 'Equipos de Ciclo' && (
+                    <div className="mb-6">
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Ciclo *</label>
+                      <select value={ciclo} onChange={(e) => setCiclo(e.target.value)} className="w-full px-4 py-3 border-2 border-indigo-300 rounded-lg focus:ring-2 focus:ring-indigo-500 text-lg bg-indigo-50">
+                        <option value="">Selecciona el ciclo</option>
+                        <option value="Infantil">Infantil</option>
+                        <option value="Primer Ciclo">Primer Ciclo</option>
+                        <option value="Segundo Ciclo">Segundo Ciclo</option>
+                        <option value="Tercer Ciclo">Tercer Ciclo</option>
+                      </select>
+                    </div>
+                  )}
+
+                  {(selectedType === 'Equipos Docentes' || selectedType.includes('Sesión de Evaluación')) && (
+                    <div className="mb-6">
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Curso *</label>
+                      <input 
+                        type="text" 
+                        value={curso} 
+                        onChange={(e) => setCurso(e.target.value)} 
+                        placeholder="Ej: 3º A, 5º B, Infantil 4 años..." 
+                        className="w-full px-4 py-3 border-2 border-indigo-300 rounded-lg focus:ring-2 focus:ring-indigo-500 text-lg bg-indigo-50"
+                      />
+                    </div>
+                  )}
+
+                  {selectedType.includes('Sesión de Evaluación') && (
+                    <div className="mb-6">
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Número total de alumnos *</label>
+                      <input 
+                        type="number" 
+                        value={evaluacionData.numAlumnos} 
+                        onChange={(e) => setEvaluacionData({...evaluacionData, numAlumnos: e.target.value})} 
+                        placeholder="Ej: 25" 
+                        className="w-full px-4 py-3 border-2 border-indigo-300 rounded-lg focus:ring-2 focus:ring-indigo-500 text-lg bg-indigo-50"
+                      />
+                    </div>
+                  )}
+                </div>
+
+                {selectedType && selectedMonth && selectedType.includes("Sesión de Evaluación") && (
+                  <div className="bg-white rounded-2xl shadow-xl p-8">
+                    <h3 className="text-xl font-bold text-indigo-700 mb-6">Datos de la Sesión de Evaluación {esInfantil ? '- INFANTIL' : '- PRIMARIA'}</h3>
+                    
+                    <div className="space-y-4 mb-6">
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                          <label className="block text-sm font-semibold text-gray-700 mb-2">Fecha *</label>
+                          <input type="date" value={meetingData.fecha} onChange={(e) => setMeetingData({...meetingData, fecha: e.target.value})} className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-semibold text-gray-700 mb-2">Hora Inicio *</label>
+                          <input type="time" value={meetingData.horaInicio} onChange={(e) => setMeetingData({...meetingData, horaInicio: e.target.value})} className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-semibold text-gray-700 mb-2">Hora Fin *</label>
+                          <input type="time" value={meetingData.horaFin} onChange={(e) => setMeetingData({...meetingData, horaFin: e.target.value})} className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" />
+                        </div>
+                      </div>
+                      <div>
+                        <label className="block text-sm font-semibold text-gray-700 mb-2">Asistentes</label>
+                        <textarea value={meetingData.asistentes} onChange={(e) => setMeetingData({...meetingData, asistentes: e.target.value})} placeholder="Nombres separados por comas" className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" rows="3" />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-semibold text-gray-700 mb-2">Ausentes y motivo</label>
+                        <textarea value={meetingData.ausentes} onChange={(e) => setMeetingData({...meetingData, ausentes: e.target.value})} placeholder="Cada ausente en una línea. Ejemplo: Juan Pérez - Baja médica" className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" rows="3" />
+                      </div>
+                    </div>
+
+                    <div className="space-y-6">
+                      <div className="bg-indigo-50 p-4 rounded-lg">
+                        <h4 className="font-bold text-lg text-indigo-800 mb-4">1. VALORACIÓN GENERAL DEL GRUPO</h4>
+                        
+                        <div className="mb-4">
+                          <label className="block text-sm font-semibold text-gray-700 mb-2">Nivel de adaptación al curso y dinámica de aula / Clima de convivencia</label>
+                          <textarea value={evaluacionData.climaConvivencia} onChange={(e) => setEvaluacionData({...evaluacionData, climaConvivencia: e.target.value})} placeholder="Describe el clima de convivencia..." className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" rows="3" />
+                        </div>
+
+                        <div className="mb-4">
+                          <label className="block text-sm font-semibold text-gray-700 mb-2">Hábitos de trabajo, esfuerzo y actitud ante el aprendizaje</label>
+                          <textarea value={evaluacionData.habitosTrabajo} onChange={(e) => setEvaluacionData({...evaluacionData, habitosTrabajo: e.target.value})} placeholder="Describe los hábitos de trabajo..." className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" rows="3" />
+                        </div>
+
+                        <div>
+                          <label className="block text-sm font-semibold text-gray-700 mb-2">Implicación y colaboración de las familias</label>
+                          <textarea value={evaluacionData.implicacionFamilias} onChange={(e) => setEvaluacionData({...evaluacionData, implicacionFamilias: e.target.value})} placeholder="Describe la implicación de las familias..." className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" rows="3" />
+                        </div>
+                      </div>
+
+                      <div className="bg-amber-50 p-4 rounded-lg">
+                        <h4 className="font-bold text-lg text-amber-800 mb-4">2. CARACTERÍSTICAS DEL ALUMNADO</h4>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div>
+                            <label className="block text-sm font-semibold text-gray-700 mb-2">Número de repetidores</label>
+                            <input 
+                              type="number" 
+                              value={evaluacionData.numRepetidores} 
+                              onChange={(e) => setEvaluacionData({...evaluacionData, numRepetidores: e.target.value})} 
+                              placeholder="Ej: 2" 
+                              className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-sm font-semibold text-gray-700 mb-2">Número de alumnos con materias pendientes</label>
+                            <input 
+                              type="number" 
+                              value={evaluacionData.numPendientes} 
+                              onChange={(e) => setEvaluacionData({...evaluacionData, numPendientes: e.target.value})} 
+                              placeholder="Ej: 3" 
+                              className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500"
+                            />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="bg-green-50 p-4 rounded-lg">
+                        <h4 className="font-bold text-lg text-green-800 mb-4">3. ANÁLISIS DE RESULTADOS ACADÉMICOS</h4>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                          <div>
+                            <label className="block text-sm font-semibold text-gray-700 mb-2">Aprueban todas las áreas</label>
+                            <input 
+                              type="number" 
+                              value={evaluacionData.apruebanTodo} 
+                              onChange={(e) => setEvaluacionData({...evaluacionData, apruebanTodo: e.target.value})} 
+                              placeholder="Nº alumnos" 
+                              className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500"
+                            />
+                            <p className="text-sm text-gray-600 mt-1">Porcentaje: {calcularPorcentaje(evaluacionData.apruebanTodo)}%</p>
+                          </div>
+                          <div>
+                            <label className="block text-sm font-semibold text-gray-700 mb-2">Suspenden 1 área</label>
+                            <input 
+                              type="number" 
+                              value={evaluacionData.suspenden1} 
+                              onChange={(e) => setEvaluacionData({...evaluacionData, suspenden1: e.target.value})} 
+                              placeholder="Nº alumnos" 
+                              className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500"
+                            />
+                            <p className="text-sm text-gray-600 mt-1">Porcentaje: {calcularPorcentaje(evaluacionData.suspenden1)}%</p>
+                          </div>
+                          <div>
+                            <label className="block text-sm font-semibold text-gray-700 mb-2">Suspenden 2 áreas</label>
+                            <input 
+                              type="number" 
+                              value={evaluacionData.suspenden2} 
+                              onChange={(e) => setEvaluacionData({...evaluacionData, suspenden2: e.target.value})} 
+                              placeholder="Nº alumnos" 
+                              className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500"
+                            />
+                            <p className="text-sm text-gray-600 mt-1">Porcentaje: {calcularPorcentaje(evaluacionData.suspenden2)}%</p>
+                          </div>
+                          <div>
+                            <label className="block text-sm font-semibold text-gray-700 mb-2">Suspenden 3 o más áreas</label>
+                            <input 
+                              type="number" 
+                              value={evaluacionData.suspenden3mas} 
+                              onChange={(e) => setEvaluacionData({...evaluacionData, suspenden3mas: e.target.value})} 
+                              placeholder="Nº alumnos" 
+                              className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500"
+                            />
+                            <p className="text-sm text-gray-600 mt-1">Porcentaje: {calcularPorcentaje(evaluacionData.suspenden3mas)}%</p>
+                          </div>
+                        </div>
+
+                        <div className="border-t-2 border-green-200 pt-4 mt-4">
+                          <div className="flex justify-between items-center mb-4">
+                            <h5 className="font-bold text-gray-800">3.1. Áreas con suspensos</h5>
+                            <button onClick={addAreaSuspensos} className="flex items-center bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg"><Plus className="w-5 h-5 mr-1" />Añadir Área</button>
+                          </div>
+                          
+                          {evaluacionData.areasConSuspensos.map((area, idx) => {
+                            const porcentaje = calcularPorcentajeArea(area.numSuspensos);
+                            const esMayorDe30 = parseFloat(porcentaje) > 30;
+                            return (
+                              <div key={idx} className={`p-4 rounded-lg mb-4 relative ${esMayorDe30 ? 'bg-red-50 border-2 border-red-300' : 'bg-white border-2 border-gray-300'}`}>
+                                <button onClick={() => removeAreaSuspensos(idx)} className="absolute top-2 right-2 text-red-600 hover:text-red-800"><X className="w-5 h-5" /></button>
+                                
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-3">
+                                  <div>
+                                    <label className="block text-sm font-semibold text-gray-700 mb-2">Área/Materia</label>
+                                    <input type="text" value={area.area} onChange={(e) => updateAreaSuspensos(idx, 'area', e.target.value)} placeholder="Ej: Matemáticas" className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500" />
+                                  </div>
+                                  <div>
+                                    <label className="block text-sm font-semibold text-gray-700 mb-2">Nº Suspensos</label>
+                                    <input type="number" value={area.numSuspensos} onChange={(e) => updateAreaSuspensos(idx, 'numSuspensos', e.target.value)} placeholder="Ej: 10" className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500" />
+                                    <p className="text-sm text-gray-600 mt-1">Porcentaje: {porcentaje}% {esMayorDe30 && <span className="text-red-600 font-bold">⚠️ Mayor al 30%</span>}</p>
+                                  </div>
+                                </div>
+                                <div className="mb-3">
+                                  <label className="block text-sm font-semibold text-gray-700 mb-2">Posibles causas detectadas</label>
+                                  <textarea value={area.causas} onChange={(e) => updateAreaSuspensos(idx, 'causas', e.target.value)} placeholder="Describe las causas..." className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500" rows="2" />
+                                </div>
+                                <div>
+                                  <label className="block text-sm font-semibold text-gray-700 mb-2">Medidas acordadas / seguimiento</label>
+                                  <textarea value={area.medidas} onChange={(e) => updateAreaSuspensos(idx, 'medidas', e.target.value)} placeholder="Describe las medidas..." className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500" rows="2" />
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+
+                        <div className="border-t-2 border-green-200 pt-4 mt-4">
+                          <h5 className="font-bold text-gray-800 mb-4">3.2. Análisis comparativo con la sesión de evaluación anterior</h5>
+                          <textarea value={evaluacionData.analisisComparativo} onChange={(e) => setEvaluacionData({...evaluacionData, analisisComparativo: e.target.value})} placeholder="Compara los resultados con la evaluación anterior..." className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500" rows="3" />
+                        </div>
+
+                        <div className="border-t-2 border-green-200 pt-4 mt-4">
+                          <div className="flex justify-between items-center mb-4">
+                            <h5 className="font-bold text-gray-800">3.3. Análisis de resultados por materias</h5>
+                            <button onClick={addMateriaPorResultados} className="flex items-center bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg"><Plus className="w-5 h-5 mr-1" />Añadir Materia</button>
+                          </div>
+                          
+                          {evaluacionData.materiasPorResultados.map((materia, idx) => (
+                            <div key={idx} className="p-4 rounded-lg mb-4 relative bg-white border-2 border-gray-300">
+                              <button onClick={() => removeMateriaPorResultados(idx)} className="absolute top-2 right-2 text-red-600 hover:text-red-800"><X className="w-5 h-5" /></button>
+                              
+                              <div className="mb-3">
+                                <label className="block text-sm font-semibold text-gray-700 mb-2">Materia/Área</label>
+                                <input type="text" value={materia.materia} onChange={(e) => updateMateriaPorResultados(idx, 'materia', e.target.value)} placeholder="Ej: Matemáticas" className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500" />
+                              </div>
+                              
+                              {esInfantil ? (
+                                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                  <div>
+                                    <label className="block text-xs font-semibold text-gray-700 mb-1">Excelente</label>
+                                    <input type="number" value={materia.excelente || ''} onChange={(e) => updateMateriaPorResultados(idx, 'excelente', e.target.value)} className="w-full px-2 py-1 border-2 border-gray-300 rounded text-sm" />
+                                    <p className="text-xs text-gray-600 mt-1">{calcularPorcentajeMateria(materia.excelente)}%</p>
+                                  </div>
+                                  <div>
+                                    <label className="block text-xs font-semibold text-gray-700 mb-1">Bueno</label>
+                                    <input type="number" value={materia.bueno || ''} onChange={(e) => updateMateriaPorResultados(idx, 'bueno', e.target.value)} className="w-full px-2 py-1 border-2 border-gray-300 rounded text-sm" />
+                                    <p className="text-xs text-gray-600 mt-1">{calcularPorcentajeMateria(materia.bueno)}%</p>
+                                  </div>
+                                  <div>
+                                    <label className="block text-xs font-semibold text-gray-700 mb-1">Adecuado</label>
+                                    <input type="number" value={materia.adecuado || ''} onChange={(e) => updateMateriaPorResultados(idx, 'adecuado', e.target.value)} className="w-full px-2 py-1 border-2 border-gray-300 rounded text-sm" />
+                                    <p className="text-xs text-gray-600 mt-1">{calcularPorcentajeMateria(materia.adecuado)}%</p>
+                                  </div>
+                                  <div>
+                                    <label className="block text-xs font-semibold text-gray-700 mb-1">Nada</label>
+                                    <input type="number" value={materia.nada || ''} onChange={(e) => updateMateriaPorResultados(idx, 'nada', e.target.value)} className="w-full px-2 py-1 border-2 border-gray-300
+rounded text-sm" />
+                                    <p className="text-xs text-gray-600 mt-1">{calcularPorcentajeMateria(materia.nada)}%</p>
+                                  </div>
+                                </div>
+                              ) : (
+                                <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+                                  <div>
+                                    <label className="block text-xs font-semibold text-gray-700 mb-1">Sobresalientes</label>
+                                    <input type="number" value={materia.sobresalientes || ''} onChange={(e) => updateMateriaPorResultados(idx, 'sobresalientes', e.target.value)} className="w-full px-2 py-1 border-2 border-gray-300 rounded text-sm" />
+                                    <p className="text-xs text-gray-600 mt-1">{calcularPorcentajeMateria(materia.sobresalientes)}%</p>
+                                  </div>
+                                  <div>
+                                    <label className="block text-xs font-semibold text-gray-700 mb-1">Notables</label>
+                                    <input type="number" value={materia.notables || ''} onChange={(e) => updateMateriaPorResultados(idx, 'notables', e.target.value)} className="w-full px-2 py-1 border-2 border-gray-300 rounded text-sm" />
+                                    <p className="text-xs text-gray-600 mt-1">{calcularPorcentajeMateria(materia.notables)}%</p>
+                                  </div>
+                                  <div>
+                                    <label className="block text-xs font-semibold text-gray-700 mb-1">Bien</label>
+                                    <input type="number" value={materia.bien || ''} onChange={(e) => updateMateriaPorResultados(idx, 'bien', e.target.value)} className="w-full px-2 py-1 border-2 border-gray-300 rounded text-sm" />
+                                    <p className="text-xs text-gray-600 mt-1">{calcularPorcentajeMateria(materia.bien)}%</p>
+                                  </div>
+                                  <div>
+                                    <label className="block text-xs font-semibold text-gray-700 mb-1">Suficiente</label>
+                                    <input type="number" value={materia.suficiente || ''} onChange={(e) => updateMateriaPorResultados(idx, 'suficiente', e.target.value)} className="w-full px-2 py-1 border-2 border-gray-300 rounded text-sm" />
+                                    <p className="text-xs text-gray-600 mt-1">{calcularPorcentajeMateria(materia.suficiente)}%</p>
+                                  </div>
+                                  <div>
+                                    <label className="block text-xs font-semibold text-gray-700 mb-1">Insuficientes</label>
+                                    <input type="number" value={materia.insuficientes || ''} onChange={(e) => updateMateriaPorResultados(idx, 'insuficientes', e.target.value)} className="w-full px-2 py-1 border-2 border-gray-300 rounded text-sm" />
+                                    <p className="text-xs text-gray-600 mt-1">{calcularPorcentajeMateria(materia.insuficientes)}%</p>
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+
+                        {!esInfantil && (
+                          <div className="border-t-2 border-green-200 pt-4 mt-4">
+                            <h5 className="font-bold text-gray-800 mb-4">3.4. Evolución del alumnado con programas de recuperación</h5>
+                            <textarea value={evaluacionData.evolucionRecuperacion} onChange={(e) => setEvaluacionData({...evaluacionData, evolucionRecuperacion: e.target.value})} placeholder="Describe la evolución del alumnado con programas de recuperación de aprendizajes no adquiridos..." className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500" rows="3" />
+                          </div>
+                        )}
+
+                        <div className="border-t-2 border-green-200 pt-4 mt-4">
+                          <h5 className="font-bold text-gray-800 mb-4">{esInfantil ? '3.4' : '3.5'}. Absentismo</h5>
+                          <textarea value={evaluacionData.absentismo} onChange={(e) => setEvaluacionData({...evaluacionData, absentismo: e.target.value})} placeholder="Información sobre absentismo escolar..." className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500" rows="3" />
+                        </div>
+
+                        <div className="mt-4">
+                          <label className="block text-sm font-semibold text-gray-700 mb-2">{esInfantil ? '3.5' : '3.6'}. Comentarios generales sobre los resultados</label>
+                          <textarea value={evaluacionData.comentariosResultados} onChange={(e) => setEvaluacionData({...evaluacionData, comentariosResultados: e.target.value})} placeholder="Comentarios generales..." className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500" rows="3" />
+                        </div>
+                      </div>
+
+                      <div className="bg-orange-50 p-4 rounded-lg">
+                        <h4 className="font-bold text-lg text-orange-800 mb-4">4. ACUERDOS Y PROPUESTAS DE MEJORA</h4>
+                        
+                        <div className="mb-4">
+                          <label className="block text-sm font-semibold text-gray-700 mb-2">Medidas de refuerzo, apoyo o adaptación</label>
+                          <textarea value={evaluacionData.medidasRefuerzo} onChange={(e) => setEvaluacionData({...evaluacionData, medidasRefuerzo: e.target.value})} placeholder="Describe las medidas..." className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500" rows="3" />
+                        </div>
+
+                        <div className="mb-4">
+                          <label className="block text-sm font-semibold text-gray-700 mb-2">Coordinación docente y planificación</label>
+                          <textarea value={evaluacionData.coordinacionDocente} onChange={(e) => setEvaluacionData({...evaluacionData, coordinacionDocente: e.target.value})} placeholder="Describe la coordinación..." className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500" rows="3" />
+                        </div>
+
+                        <div className="mb-4">
+                          <label className="block text-sm font-semibold text-gray-700 mb-2">Estrategias de motivación y comunicación con familias</label>
+                          <textarea value={evaluacionData.estrategiasFamilias} onChange={(e) => setEvaluacionData({...evaluacionData, estrategiasFamilias: e.target.value})} placeholder="Describe las estrategias..." className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500" rows="3" />
+                        </div>
+
+                        <div className="mb-4">
+                          <label className="block text-sm font-semibold text-gray-700 mb-2">Propuestas de mejora del centro y profesorado</label>
+                          <textarea value={evaluacionData.propuestasCentro} onChange={(e) => setEvaluacionData({...evaluacionData, propuestasCentro: e.target.value})} placeholder="Propuestas de mejora..." className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500" rows="3" />
+                        </div>
+
+                        <div className="mb-4">
+                          <label className="block text-sm font-semibold text-gray-700 mb-2">Propuestas de mejora por parte del alumnado</label>
+                          <textarea value={evaluacionData.propuestasAlumnado} onChange={(e) => setEvaluacionData({...evaluacionData, propuestasAlumnado: e.target.value})} placeholder="Propuestas del alumnado..." className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500" rows="3" />
+                        </div>
+
+                        <div className="mb-4">
+                          <label className="block text-sm font-semibold text-gray-700 mb-2">Propuestas de mejora por parte de las familias</label>
+                          <textarea value={evaluacionData.propuestasFamilias} onChange={(e) => setEvaluacionData({...evaluacionData, propuestasFamilias: e.target.value})} placeholder="Propuestas de las familias..." className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500" rows="3" />
+                        </div>
+
+                        <div>
+                          <label className="block text-sm font-semibold text-gray-700 mb-2">Propuestas de mejora por parte de los agentes sociales</label>
+                          <textarea value={evaluacionData.propuestasAgentes} onChange={(e) => setEvaluacionData({...evaluacionData, propuestasAgentes: e.target.value})} placeholder="Propuestas de agentes sociales..." className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500" rows="3" />
+                        </div>
+                      </div>
+
+                      <div className="bg-pink-50 p-4 rounded-lg">
+                        <h4 className="font-bold text-lg text-pink-800 mb-4">5. NECESIDADES DETECTADAS EN EL ALUMNADO Y PROPUESTAS ESPECÍFICAS</h4>
+                        <textarea value={evaluacionData.necesidadesDetectadas} onChange={(e) => setEvaluacionData({...evaluacionData, necesidadesDetectadas: e.target.value})} placeholder="Describe las necesidades detectadas y las propuestas específicas..." className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500" rows="4" />
+                      </div>
+
+                      <div className="bg-violet-50 p-4 rounded-lg">
+                        <h4 className="font-bold text-lg text-violet-800 mb-4">6. INFORMES DE REFUERZO, PT, AL Y ATAL</h4>
+                        <textarea value={evaluacionData.informesRefuerzo} onChange={(e) => setEvaluacionData({...evaluacionData, informesRefuerzo: e.target.value})} placeholder="Información sobre programas de refuerzo, pedagogía terapéutica, audición y lenguaje, y ATAL..." className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-violet-500" rows="4" />
+                      </div>
+
+                      {esTerceraEvaluacion && (
+                        <div className="bg-cyan-50 p-4 rounded-lg border-2 border-cyan-300">
+                          <div className="flex items-center justify-between mb-4">
+                            <h4 className="font-bold text-lg text-cyan-800">7. PROMOCIÓN DEL ALUMNADO</h4>
+                            <label className="flex items-center cursor-pointer">
+                              <input 
+                                type="checkbox" 
+                                checked={evaluacionData.mostrarPromocion} 
+                                onChange={(e) => setEvaluacionData({...evaluacionData, mostrarPromocion: e.target.checked})} 
+                                className="mr-2 w-5 h-5"
+                              />
+                              <span className="text-sm font-semibold text-gray-700">Incluir en acta (solo si es final de ciclo)</span>
+                            </label>
+                          </div>
+                          {evaluacionData.mostrarPromocion && (
+                            <textarea value={evaluacionData.promocionAlumnado} onChange={(e) => setEvaluacionData({...evaluacionData, promocionAlumnado: e.target.value})} placeholder="Información sobre la promoción del alumnado..." className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500" rows="4" />
+                          )}
+                        </div>
+                      )}
+
+                      <div className="bg-teal-50 p-4 rounded-lg">
+                        <h4 className="font-bold text-lg text-teal-800 mb-4">{esTerceraEvaluacion && evaluacionData.mostrarPromocion ? '8' : '7'}. SEGUIMIENTO Y COMPROMISOS</h4>
+                        <textarea value={evaluacionData.seguimientoCompromisos} onChange={(e) => setEvaluacionData({...evaluacionData, seguimientoCompromisos: e.target.value})} placeholder="Acciones concretas: refuerzos, tutorías, coordinación..." className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500" rows="4" />
+                      </div>
+
+                      <div className="bg-yellow-50 p-4 rounded-lg">
+                        <h4 className="font-bold text-lg text-yellow-800 mb-4">{esTerceraEvaluacion && evaluacionData.mostrarPromocion ? '9' : '8'}. RUEGOS Y PREGUNTAS</h4>
+                        <textarea value={meetingData.ruegosPreguntas} onChange={(e) => setMeetingData({...meetingData, ruegosPreguntas: e.target.value})} placeholder="Escribe los ruegos y preguntas..." className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500" rows="3" />
+                      </div>
+                    </div>
+
+                    <div className="mt-8 flex justify-center">
+                      <button onClick={verActa} className="flex items-center bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-lg transition transform hover:scale-105"><FileText className="w-5 h-5 mr-2" />Ver y Generar Acta</button>
+                    </div>
+                  </div>
+                )}
+
+                {selectedType && selectedMonth && !selectedType.includes("Sesión de Evaluación") && (
+                  <div className="bg-white rounded-2xl shadow-xl p-8">
+                    <h3 className="text-xl font-bold text-indigo-700 mb-6">Datos de la Reunión</h3>
+                    <div className="mb-6 p-4 bg-indigo-50 rounded-lg">
+                      <div className="flex justify-between items-center mb-3">
+                        <h4 className="font-bold text-indigo-800">ORDEN DEL DÍA:</h4>
+                        {puntosActivos.length < puntos.length && (
+                          <button 
+                            onClick={restaurarTodosPuntos} 
+                            className="bg-green-600 hover:bg-green-700 text-white text-sm font-semibold py-1 px-3 rounded-lg"
+                          >
+                            Restaurar todos los puntos
+                          </button>
+                        )}
+                      </div>
+                      <ol className="space-y-2">
+                        <li className="text-gray-700">1. Lectura y aprobación del acta anterior</li>
+                        {puntos.map((punto, idx) => {
+                          const isActivo = puntosActivos.includes(idx);
+                          if (!isActivo) return null;
+                          const numeroOrden = 2 + puntosActivos.filter(i => i < idx).length;
+                          return (
+                            <li key={idx} className="text-gray-700 flex items-center justify-between group">
+                              <span>{numeroOrden}. {punto}</span>
+                              <button
+                                onClick={() => eliminarPunto(idx)}
+                                className="ml-2 text-red-600 hover:text-red-800 opacity-0 group-hover:opacity-100 transition-opacity"
+                                title="Eliminar este punto del orden del día"
+                              >
+                                <X className="w-5 h-5" />
+                              </button>
+                            </li>
+                          );
+                        })}
+                        {meetingData.otrosPuntos.map((punto, idx) => (punto.titulo && <li key={`otro-${idx}`} className="text-gray-700">{2 + puntosActivos.length + idx}. {punto.titulo}</li>))}
+                        <li className="text-gray-700">{1 + puntosActivos.length + meetingData.otrosPuntos.filter(p => p.titulo).length + 1}. Ruegos y preguntas</li>
+                      </ol>
+                    </div>
+                    <div className="space-y-4 mb-6">
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                          <label className="block text-sm font-semibold text-gray-700 mb-2">Fecha *</label>
+                          <input type="date" value={meetingData.fecha} onChange={(e) => setMeetingData({...meetingData, fecha: e.target.value})} className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-semibold text-gray-700 mb-2">Hora Inicio *</label>
+                          <input type="time" value={meetingData.horaInicio} onChange={(e) => setMeetingData({...meetingData, horaInicio: e.target.value})} className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-semibold text-gray-700 mb-2">Hora Fin *</label>
+                          <input type="time" value={meetingData.horaFin} onChange={(e) => setMeetingData({...meetingData, horaFin: e.target.value})} className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" />
+                        </div>
+                      </div>
+                      <div>
+                        <label className="block text-sm font-semibold text-gray-700 mb-2">Asistentes</label>
+                        <textarea value={meetingData.asistentes} onChange={(e) => setMeetingData({...meetingData, asistentes: e.target.value})} placeholder="Nombres separados por comas" className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" rows="3" />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-semibold text-gray-700 mb-2">Ausentes y motivo</label>
+                        <textarea value={meetingData.ausentes} onChange={(e) => setMeetingData({...meetingData, ausentes: e.target.value})} placeholder="Cada ausente en una línea. Ejemplo: Juan Pérez - Baja médica" className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" rows="3" />
+                      </div>
+                    </div>
+                    <div className="space-y-6">
+                      <h4 className="font-bold text-lg text-gray-800">DESARROLLO DE LA SESIÓN:</h4>
+                      {puntos.map((punto, idx) => {
+                        const isActivo = puntosActivos.includes(idx);
+                        if (!isActivo) return null;
+                        const numeroOrden = 2 + puntosActivos.filter(i => i < idx).length;
+                        return (
+                          <div key={idx} className="bg-gray-50 p-4 rounded-lg">
+                            <label className="block text-sm font-semibold text-gray-700 mb-2">{numeroOrden}. {punto}</label>
+                            <textarea value={meetingData.acuerdos[idx] || ''} onChange={(e) => setMeetingData({ ...meetingData, acuerdos: {...meetingData.acuerdos, [idx]: e.target.value} })} placeholder="Describe los acuerdos..." className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" rows="3" />
+                          </div>
+                        );
+                      })}
+                      <div className="border-t-2 border-indigo-200 pt-6">
+                        <div className="flex justify-between items-center mb-4">
+                          <h4 className="font-bold text-lg text-gray-800">OTROS PUNTOS:</h4>
+                          <button onClick={addOtroPunto} className="flex items-center bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg"><Plus className="w-5 h-5 mr-1" />Añadir</button>
+                        </div>
+                        {meetingData.otrosPuntos.map((punto, idx) => (
+                          <div key={idx} className="bg-green-50 p-4 rounded-lg mb-4 relative">
+                            <button onClick={() => removeOtroPunto(idx)} className="absolute top-2 right-2 text-red-600 hover:text-red-800"><X className="w-5 h-5" /></button>
+                            <div className="mb-3">
+                              <label className="block text-sm font-semibold text-gray-700 mb-2">Título</label>
+                              <input type="text" value={punto.titulo} onChange={(e) => updateOtroPunto(idx, 'titulo', e.target.value)} placeholder="Título del punto..." className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500" />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-semibold text-gray-700 mb-2">Contenido</label>
+                              <textarea value={punto.contenido} onChange={(e) => updateOtroPunto(idx, 'contenido', e.target.value)} placeholder="Describe el contenido..." className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500" rows="3" />
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="bg-yellow-50 p-4 rounded-lg">
+                        <label className="block text-sm font-semibold text-gray-700 mb-2">RUEGOS Y PREGUNTAS</label>
+                        <textarea value={meetingData.ruegosPreguntas} onChange={(e) => setMeetingData({...meetingData, ruegosPreguntas: e.target.value})} placeholder="Escribe los ruegos y preguntas..." className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500" rows="3" />
+                      </div>
+                    </div>
+                    <div className="mt-8 flex justify-center">
+                      <button onClick={verActa} className="flex items-center bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-lg transition transform hover:scale-105"><FileText className="w-5 h-5 mr-2" />Ver y Generar Acta</button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          );
+        }
+
+        ReactDOM.render(<MeetingApp />, document.getElementById('root'));
+    </script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./service-worker.js')
+                .then(() => console.log('Service Worker registrado'))
+                .catch(err => console.error('Error SW:', err));
+        }
+    </script>
+</body>
+</html>
